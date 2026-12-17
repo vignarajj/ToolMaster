@@ -4,12 +4,14 @@ export default {
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
   theme: {
+    // Flat signs: square corners and no shadows. `full` stays for radios and switches.
+    borderRadius: {
+      none: "0", sm: "0", DEFAULT: "0", md: "0", lg: "0", xl: "0", "2xl": "0", "3xl": "0", full: "9999px",
+    },
+    boxShadow: {
+      sm: "none", DEFAULT: "none", md: "none", lg: "none", xl: "none", "2xl": "none", inner: "none", none: "none",
+    },
     extend: {
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
       colors: {
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
@@ -44,6 +46,7 @@ export default {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        lettering: "hsl(var(--lettering))",
         chart: {
           "1": "hsl(var(--chart-1))",
           "2": "hsl(var(--chart-2))",
@@ -63,7 +66,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Overpass", "system-ui", "sans-serif"],
       },
       keyframes: {
         "accordion-down": {
@@ -102,10 +105,6 @@ export default {
           "0%, 100%": { transform: "scale(1)", opacity: "1" },
           "50%": { transform: "scale(1.05)", opacity: "0.8" },
         },
-        "glow": {
-          "0%": { boxShadow: "0 0 20px rgba(235, 108, 33, 0.3)" },
-          "100%": { boxShadow: "0 0 30px rgba(235, 108, 33, 0.6)" },
-        },
         "wiggle": {
           "0%, 100%": { transform: "rotate(-3deg)" },
           "50%": { transform: "rotate(3deg)" },
@@ -123,7 +122,6 @@ export default {
         "slide-in-right": "slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
         "slide-in-left": "slideInLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
         "pulse-enhanced": "pulseEnhanced 2s infinite",
-        "glow": "glow 2s infinite alternate",
         "wiggle": "wiggle 1s ease-in-out infinite",
         "float": "float 3s ease-in-out infinite",
       },

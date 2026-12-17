@@ -1,79 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Light theme */
-  --background: hsl(0 0% 98%);
-  --foreground: hsl(222 15% 20%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(222 15% 20%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(222 15% 20%);
-  --primary: 23 95% 42%;
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(210 40% 96%);
-  --secondary-foreground: hsl(222 15% 20%);
-  --muted: hsl(210 40% 96%);
-  --muted-foreground: hsl(215 16% 47%);
-  --accent: hsl(210 40% 96%);
-  --accent-foreground: hsl(222 15% 20%);
-  --destructive: hsl(0 84% 60%);
-  --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(214 32% 91%);
-  --input: hsl(214 32% 91%);
-  --ring: 23 95% 42%;
-  --chart-1: 23 95% 42%;
-  --chart-2: hsl(220 70% 50%);
-  --chart-3: hsl(140 70% 50%);
-  --chart-4: hsl(280 70% 50%);
-  --chart-5: hsl(340 70% 50%);
-  --sidebar-background: hsl(0 0% 100%);
-  --sidebar-foreground: hsl(222 15% 20%);
-  --sidebar-primary: 23 95% 42%;
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(210 40% 96%);
-  --sidebar-accent-foreground: hsl(222 15% 20%);
-  --sidebar-border: hsl(214 32% 91%);
-  --sidebar-ring: 23 95% 42%;
-  --radius: 8px;
+/* The portfolio's lettering (SIL OFL, see assets/fonts). */
+@font-face {
+  font-family: 'Overpass';
+  src: url('./assets/fonts/Overpass.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-.dark {
-  /* Dark theme */
-  --background: hsl(222 15% 7%);
-  --foreground: hsl(210 40% 98%);
-  --card: hsl(222 15% 12%);
-  --card-foreground: hsl(210 40% 98%);
-  --popover: hsl(222 15% 12%);
-  --popover-foreground: hsl(210 40% 98%);
-  --primary: 23 95% 42%;
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(217 19% 18%);
-  --secondary-foreground: hsl(210 40% 98%);
-  --muted: hsl(217 19% 18%);
-  --muted-foreground: hsl(215 20% 65%);
-  --accent: hsl(217 19% 18%);
-  --accent-foreground: hsl(210 40% 98%);
-  --destructive: hsl(0 62% 30%);
-  --destructive-foreground: hsl(0 0% 100%);
-  --border: hsl(217 19% 18%);
-  --input: hsl(217 19% 18%);
-  --ring: 23 95% 42%;
-  --chart-1: 23 95% 42%;
-  --chart-2: hsl(220 70% 50%);
-  --chart-3: hsl(140 70% 50%);
-  --chart-4: hsl(280 70% 50%);
-  --chart-5: hsl(340 70% 50%);
-  --sidebar-background: hsl(222 15% 12%);
-  --sidebar-foreground: hsl(210 40% 98%);
-  --sidebar-primary: 23 95% 42%;
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(217 19% 18%);
-  --sidebar-accent-foreground: hsl(210 40% 98%);
-  --sidebar-border: hsl(217 19% 18%);
-  --sidebar-ring: 23 95% 42%;
+/* Wayfinding at night, as on vignaraj.dev. Dark only. */
+:root {
+  --background: 0 0% 4%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 4%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 7%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 182 100% 24%; /* sign plate, white print */
+  --primary-foreground: 0 0% 100%;
+  --lettering: 182 64% 48%; /* turquoise type on the black ground */
+  --secondary: 0 0% 13%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 9%;
+  --muted-foreground: 0 0% 77%;
+  --accent: 182 100% 24%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 65% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 20%;
+  --input: 0 0% 42%; /* field edges need 3:1 against the ground */
+  --ring: 0 0% 100%;
+  --chart-1: 182 64% 48%;
+  --chart-2: 182 100% 24%;
+  --chart-3: 0 0% 77%;
+  --chart-4: 0 0% 55%;
+  --chart-5: 0 0% 100%;
+  --sidebar-background: 0 0% 4%;
+  --sidebar-foreground: 0 0% 100%;
+  --sidebar-primary: 182 100% 24%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 182 100% 24%;
+  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-border: 0 0% 20%;
+  --sidebar-ring: 0 0% 100%;
 }
 
 @layer base {
@@ -82,215 +53,58 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
-    font-family: 'Inter', system-ui, sans-serif;
-    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    /* Ensure background color is always applied */
-    background-color: hsl(var(--background)) !important;
-    color: hsl(var(--foreground)) !important;
+    @apply bg-background font-sans text-foreground antialiased;
+    font-variant-numeric: tabular-nums;
+    caret-color: hsl(var(--lettering));
+    accent-color: hsl(var(--primary));
   }
 
-  /* Smooth transitions for theme changes */
-  .theme-transition {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  /* Enhanced primary button styling for both themes */
-  .btn-primary-enhanced {
-    background-color: hsl(23 95% 42%) !important;
-    color: hsl(0 0% 100%) !important;
-    border: 1px solid hsl(23 95% 42%) !important;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  .btn-primary-enhanced:hover {
-    background-color: hsl(23 95% 38%) !important;
-    border-color: hsl(23 95% 38%) !important;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(235, 108, 33, 0.3);
+  ::selection {
+    background-color: hsl(var(--primary) / 0.7);
+    color: hsl(var(--primary-foreground));
   }
 
-  .btn-primary-enhanced:active {
-    transform: translateY(0);
-    box-shadow: 0 2px 4px rgba(235, 108, 33, 0.2);
-  }
-
-  /* Force primary colors in both themes */
-  .force-primary {
-    background-color: hsl(23 95% 42%) !important;
-    color: hsl(0 0% 100%) !important;
-  }
-
-  .force-primary:hover {
-    background-color: hsl(23 95% 38%) !important;
-    color: hsl(0 0% 100%) !important;
-  }
-
-  /* Better scrollbar styling for both themes */
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 10px;
+    height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-muted;
+    background: hsl(var(--background));
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-muted-foreground/30 rounded-full;
+    background: hsl(var(--border));
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-muted-foreground/50;
-  }
-
-  /* Focus indicators for better accessibility */
-  .focus-ring {
-    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
-  }
-
-  /* Enhanced button transitions */
-  .btn-transition {
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    transform-origin: center;
-  }
-
-  .btn-transition:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px -5px rgba(235, 108, 33, 0.3);
-  }
-
-  .btn-transition:active {
-    transform: translateY(0);
-    transition-duration: 0.1s;
-  }
-  
-  /* Primary button styling */
-  .btn-primary {
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-  }
-  
-  .btn-primary:hover {
-    background-color: hsl(var(--primary) / 0.9);
-  }
-  
-  /* Better hover states for interactive elements */
-  .hover-primary:hover {
-    color: hsl(var(--primary)) !important;
-  }
-
-  /* Enhanced card hover effects */
-  .card-hover {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    transform-origin: center;
-  }
-
-  .card-hover:hover {
-    transform: translateY(-4px) scale(1.02);
-    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15), 0 8px 16px -4px rgba(0, 0, 0, 0.1);
-  }
-
-  /* Menu bounce effects */
-  .menu-bounce {
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-  }
-
-  .menu-bounce:hover {
-    transform: scale(1.05) translateY(-2px);
-    animation: bounce-subtle 0.6s ease-in-out;
-  }
-
-  .menu-bounce:active {
-    transform: scale(0.98);
-    transition-duration: 0.1s;
-  }
-
-  /* Enhanced input field transitions */
-  .input-transition {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .input-transition:focus {
-    transform: scale(1.02);
-    box-shadow: 0 0 0 3px rgba(235, 108, 33, 0.1);
-  }
-
-  /* Badge transitions */
-  .badge-transition {
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .badge-transition:hover {
-    transform: scale(1.05);
-  }
-
-  /* Fade in animations */
-  .fade-in {
-    animation: fadeIn 0.5s ease-out;
-  }
-
-  .slide-in-right {
-    animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .slide-in-left {
-    animation: slideInLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Loading pulse animation */
-  .pulse-enhanced {
-    animation: pulseEnhanced 2s infinite;
-  }
-
-  /* Glow effects */
-  .glow-primary {
-    box-shadow: 0 0 20px rgba(235, 108, 33, 0.3);
-    animation: glow 2s infinite alternate;
+    background: hsl(var(--input));
   }
 }
 
 @layer components {
   .sidebar-transition {
-    transition: transform 0.3s ease-in-out;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .stat-card {
-    transition: all 0.2s ease-in-out;
-  }
-
-  .stat-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  }
-
-  .copy-btn {
-    transition: all 0.15s ease-in-out;
-  }
-
-  .copy-btn:hover {
-    background-color: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
-  }
-
-  .mobile-menu-overlay {
-    backdrop-filter: blur(4px);
-  }
-
-  /* Responsive grid layouts */
   .responsive-grid {
-    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
+    @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
   }
 
   .responsive-grid-2 {
-    @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2;
   }
 
   .responsive-grid-3 {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3;
   }
 
-  /* Responsive text sizes */
   .responsive-text-xl {
     @apply text-lg sm:text-xl md:text-2xl;
   }
@@ -307,41 +121,39 @@
     @apply text-xs sm:text-sm;
   }
 
-  /* Responsive padding and margins */
   .responsive-p-4 {
-    @apply p-3 sm:p-4 md:p-4 lg:p-4;
+    @apply p-3 sm:p-4;
   }
 
   .responsive-p-6 {
-    @apply p-4 sm:p-6 md:p-6 lg:p-6;
+    @apply p-4 sm:p-6;
   }
 
   .responsive-m-4 {
-    @apply m-3 sm:m-4 md:m-4;
+    @apply m-3 sm:m-4;
   }
 
   .responsive-m-6 {
-    @apply m-4 sm:m-6 md:m-6;
+    @apply m-4 sm:m-6;
   }
 
-  /* Mobile and tablet responsive fixes for copy buttons */
   @media (max-width: 768px) {
     .copy-button-container {
       flex-direction: column;
       gap: 0.5rem;
       align-items: stretch;
     }
-    
+
     .copy-button-container .copy-btn {
       width: 100%;
       justify-content: center;
     }
-    
+
     .mobile-copy-row {
       flex-wrap: wrap;
       gap: 0.5rem;
     }
-    
+
     .mobile-copy-row > * {
       flex: 1;
       min-width: fit-content;
@@ -353,198 +165,27 @@
       flex-direction: column;
       width: 100%;
     }
-    
+
     .mobile-button-stack button {
       width: 100%;
     }
   }
+}
 
-  /* Dark mode specific fixes */
-  .dark .bg-card {
-    background-color: hsl(var(--card));
-  }
-
-  .dark .bg-sidebar {
-    background-color: hsl(var(--sidebar-background));
-  }
-
-  .dark .text-sidebar-foreground {
-    color: hsl(var(--sidebar-foreground));
-  }
-
-  .dark .border-sidebar-border {
-    border-color: hsl(var(--sidebar-border));
-  }
-
-  /* Force dark theme application */
-  .force-dark {
-    background-color: hsl(222 15% 7%) !important;
-    color: hsl(210 40% 98%) !important;
-  }
-
-  .force-dark .bg-card {
-    background-color: hsl(222 15% 12%) !important;
-  }
-
-  .force-dark .text-foreground {
-    color: hsl(210 40% 98%) !important;
-  }
-
-  .force-dark .border-border {
-    border-color: hsl(217 19% 18%) !important;
-  }
-
-  /* Responsive sidebar adjustments */
-  @media (max-width: 1023px) {
-    .sidebar-mobile {
-      width: 16rem !important;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .sidebar-mobile {
-      width: 14rem !important;
-    }
-  }
-
-  /* Responsive header adjustments */
-  @media (max-width: 640px) {
-    .header-compact {
-      padding: 0.75rem 1rem !important;
-    }
-    
-    .header-compact h1 {
-      font-size: 1.125rem !important;
-    }
-  }
-
-  /* Ensure proper theme inheritance */
-  * {
-    transition-property: background-color, color, border-color, text-decoration-color, fill, stroke;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 150ms;
-  }
-
-  /* Dark mode scrollbar */
-  .dark ::-webkit-scrollbar-track {
-    background-color: hsl(217 19% 18%);
-  }
-
-  .dark ::-webkit-scrollbar-thumb {
-    background-color: hsl(215 20% 65%);
-  }
-
-  .dark ::-webkit-scrollbar-thumb:hover {
-    background-color: hsl(215 20% 80%);
+@layer utilities {
+  /* The destructive red is a button fill; as lettering on black it needs to be lighter. */
+  .text-destructive {
+    color: hsl(0 80% 66%);
   }
 }
 
-
-/* Additional animations and keyframes */
-@keyframes bounce-subtle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-@keyframes fadeIn {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
-
-@keyframes slideInRight {
-  0% { transform: translateX(100%); opacity: 0; }
-  100% { transform: translateX(0); opacity: 1; }
-}
-
-@keyframes slideInLeft {
-  0% { transform: translateX(-100%); opacity: 0; }
-  100% { transform: translateX(0); opacity: 1; }
-}
-
-@keyframes pulseEnhanced {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.05); opacity: 0.8; }
-}
-
-@keyframes glow {
-  0% { box-shadow: 0 0 20px rgba(235, 108, 33, 0.3); }
-  100% { box-shadow: 0 0 30px rgba(235, 108, 33, 0.6); }
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-/* Modal and dialog improvements */
-.dialog-content {
-  background-color: hsl(var(--card)) !important;
-  border: 1px solid hsl(var(--border)) !important;
-  color: hsl(var(--card-foreground)) !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
-}
-
-.dark .dialog-content {
-  background-color: hsl(var(--card)) !important;
-  border-color: hsl(var(--border)) !important;
-  color: hsl(var(--card-foreground)) !important;
-}
-
-/* Enhanced button states */
-.btn-interactive {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-origin: center;
-}
-
-.btn-interactive:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 25px -5px rgba(235, 108, 33, 0.3);
-}
-
-.btn-interactive:active {
-  transform: translateY(0) scale(0.98);
-  transition-duration: 0.1s;
-}
-
-/* Staggered animations */
-.stagger-children > * {
-  animation-fill-mode: both;
-}
-
-.stagger-children > *:nth-child(1) { animation-delay: 0.1s; }
-.stagger-children > *:nth-child(2) { animation-delay: 0.2s; }
-.stagger-children > *:nth-child(3) { animation-delay: 0.3s; }
-.stagger-children > *:nth-child(4) { animation-delay: 0.4s; }
-.stagger-children > *:nth-child(5) { animation-delay: 0.5s; }
-.stagger-children > *:nth-child(6) { animation-delay: 0.6s; }
-.stagger-children > *:nth-child(7) { animation-delay: 0.7s; }
-.stagger-children > *:nth-child(8) { animation-delay: 0.8s; }
-
-/* Page entrance animations */
-.page-enter {
-  animation: fadeIn 0.5s ease-out;
-}
-
-.cards-enter {
-  animation: slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Button group animations */
-.button-group {
-  display: flex;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.button-group .btn-enhanced {
-  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-
-.button-group .btn-enhanced:hover {
-  transform: scale(1.05) translateY(-2px);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

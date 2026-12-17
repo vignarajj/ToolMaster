@@ -26,31 +26,9 @@ test.describe('Visual Demo of ToolMaster UI', () => {
     console.log('Desktop navigation visible:', isNavVisible);
     
     // Take a screenshot
-    await page.screenshot({ path: 'desktop-view-before-theme.png', fullPage: true });
-    
-    // Check theme toggle button
-    const themeToggle = page.locator('[data-testid="button-theme-toggle"]');
-    const isThemeToggleVisible = await themeToggle.isVisible();
-    console.log('Theme toggle visible:', isThemeToggleVisible);
-    
-    // Check initial theme
-    const htmlElement = page.locator('html');
-    const initialTheme = await htmlElement.getAttribute('class');
-    console.log('Initial theme class:', initialTheme);
+    await page.screenshot({ path: 'desktop-view.png', fullPage: true });
     
     await page.waitForTimeout(2000);
-    
-    // Click theme toggle
-    console.log('=== CLICKING THEME TOGGLE ===');
-    await themeToggle.click();
-    await page.waitForTimeout(2000);
-    
-    // Check theme after toggle
-    const newTheme = await htmlElement.getAttribute('class');
-    console.log('Theme after toggle:', newTheme);
-    
-    // Take screenshot after theme change
-    await page.screenshot({ path: 'desktop-view-after-theme.png', fullPage: true });
     
     // Test navigation buttons
     console.log('=== TESTING NAVIGATION BUTTONS ===');

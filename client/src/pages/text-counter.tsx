@@ -100,20 +100,20 @@ File Size: ${stats.fileSize}`;
   const isOverLimit = currentSizeBytes > MAX_SIZE_BYTES;
 
   const statCards = [
-    { icon: Calculator, label: "Characters", value: stats.characters, color: "bg-primary/10 text-primary" },
-    { icon: Type, label: "Chars (no spaces)", value: stats.charactersNoSpaces, color: "bg-blue-500/10 text-blue-500" },
-    { icon: FileText, label: "Words", value: stats.words, color: "bg-green-500/10 text-green-500" },
-    { icon: List, label: "Lines", value: stats.lines, color: "bg-purple-500/10 text-purple-500" },
-    { icon: Hash, label: "Paragraphs", value: stats.paragraphs, color: "bg-indigo-500/10 text-indigo-500" },
-    { icon: FileText, label: "Sentences", value: stats.sentences, color: "bg-yellow-500/10 text-yellow-500" },
-    { icon: Clock, label: "Reading Time", value: stats.readingTime, color: "bg-pink-500/10 text-pink-500" },
-    { icon: HardDrive, label: "File Size", value: stats.fileSize, color: "bg-red-500/10 text-red-500" },
+    { icon: Calculator, label: "Characters", value: stats.characters, color: "bg-primary text-primary-foreground" },
+    { icon: Type, label: "Chars (no spaces)", value: stats.charactersNoSpaces, color: "bg-primary text-primary-foreground" },
+    { icon: FileText, label: "Words", value: stats.words, color: "bg-primary text-primary-foreground" },
+    { icon: List, label: "Lines", value: stats.lines, color: "bg-primary text-primary-foreground" },
+    { icon: Hash, label: "Paragraphs", value: stats.paragraphs, color: "bg-primary text-primary-foreground" },
+    { icon: FileText, label: "Sentences", value: stats.sentences, color: "bg-primary text-primary-foreground" },
+    { icon: Clock, label: "Reading Time", value: stats.readingTime, color: "bg-primary text-primary-foreground" },
+    { icon: HardDrive, label: "File Size", value: stats.fileSize, color: "bg-primary text-primary-foreground" },
   ];
 
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6">
       {/* Input Section */}
-      <Card className="card-hover bg-card border-border">
+      <Card className="bg-card border-border">
         <CardContent className="p-6">
           <div className="mb-4">
             <label htmlFor="text-input" className="block text-sm font-medium text-foreground mb-2">
@@ -123,7 +123,7 @@ File Size: ${stats.fileSize}`;
               <Textarea
                 id="text-input"
                 placeholder="Start typing to see real-time statistics..."
-                className="min-h-40 resize-none input-transition"
+                className="min-h-40 resize-none"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 data-testid="textarea-text-input"
@@ -140,7 +140,7 @@ File Size: ${stats.fileSize}`;
                 variant="ghost"
                 size="sm"
                 onClick={handleClear}
-                className="text-primary hover:text-primary/80 h-auto p-0 menu-bounce"
+                className="text-lettering hover:text-lettering/80 h-auto p-0"
                 data-testid="button-clear"
               >
                 <Trash2 className="w-3 h-3 mr-1" />
@@ -159,7 +159,7 @@ File Size: ${stats.fileSize}`;
       {/* Statistics Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 stagger-children">
         {statCards.map((stat, index) => (
-          <Card key={stat.label} className="stat-card card-hover bg-card border-border animate-fade-in">
+          <Card key={stat.label} className="stat-card bg-card border-border">
             <CardContent className="p-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center space-x-3">
@@ -174,7 +174,7 @@ File Size: ${stats.fileSize}`;
                 <Button
                   variant="outline"
                   size="sm"
-                  className="copy-btn menu-bounce hover:btn-primary-enhanced hover:force-primary btn-interactive"
+                  className="copy-btn"
                   onClick={() => copyToClipboard(stat.value.toString(), `${stat.label} copied`)}
                   data-testid={`button-copy-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}
                 >
@@ -187,14 +187,14 @@ File Size: ${stats.fileSize}`;
       </div>
 
       {/* Additional Actions */}
-      <Card className="card-hover bg-card border-border">
+      <Card className="bg-card border-border">
         <CardContent className="p-6">
-          <h3 className="text-lg font-semibold text-foreground mb-4">Quick Actions</h3>
+          <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground mb-4">Quick Actions</h3>
           <div className="flex flex-wrap gap-3 button-group">
             <Button
               onClick={handleCopyAll}
               data-testid="button-copy-all"
-              className="btn-primary-enhanced force-primary btn-enhanced btn-interactive"
+              className=""
             >
               <Copy className="w-4 h-4 mr-2" />
               Copy All Stats
@@ -203,7 +203,7 @@ File Size: ${stats.fileSize}`;
               variant="secondary"
               onClick={handleExport}
               data-testid="button-export"
-              className="btn-enhanced btn-interactive hover:btn-primary-enhanced hover:force-primary"
+              className=""
             >
               <Download className="w-4 h-4 mr-2" />
               Export Stats
@@ -212,7 +212,7 @@ File Size: ${stats.fileSize}`;
               variant="outline"
               onClick={handleClear}
               data-testid="button-reset"
-              className="btn-enhanced btn-interactive hover:btn-primary-enhanced hover:force-primary"
+              className=""
             >
               <RotateCcw className="w-4 h-4 mr-2" />
               Reset
@@ -223,11 +223,11 @@ File Size: ${stats.fileSize}`;
 
       {/* Readability Analysis */}
       {stats.readability && (
-        <Card className="card-hover bg-card border-border slide-in-left">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center space-x-3 mb-4">
-              <BookOpen className="w-5 h-5 text-primary" />
-              <h3 className="text-lg font-semibold text-foreground">Readability Analysis</h3>
+              <BookOpen className="w-5 h-5 text-lettering" />
+              <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground">Readability Analysis</h3>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="text-center p-4 bg-muted rounded-lg">
@@ -260,7 +260,7 @@ File Size: ${stats.fileSize}`;
                     "Readability analysis copied"
                   )}
                   data-testid="button-copy-readability"
-                  className="menu-bounce hover:btn-primary-enhanced hover:force-primary"
+                  className=""
                 >
                   <Copy className="w-4 h-4 mr-2" />
                   Copy Analysis
@@ -273,11 +273,11 @@ File Size: ${stats.fileSize}`;
 
       {/* Keyword Density */}
       {stats.keywordDensity && stats.keywordDensity.length > 0 && (
-        <Card className="card-hover bg-card border-border slide-in-right">
+        <Card className="bg-card border-border">
           <CardContent className="p-6">
             <div className="flex items-center space-x-3 mb-4">
-              <TrendingUp className="w-5 h-5 text-primary" />
-              <h3 className="text-lg font-semibold text-foreground">Top Keywords</h3>
+              <TrendingUp className="w-5 h-5 text-lettering" />
+              <h3 className="text-2xl font-extrabold leading-tight tracking-tight text-foreground">Top Keywords</h3>
               <Badge variant="secondary">{stats.keywordDensity.length} keywords</Badge>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
@@ -321,10 +321,10 @@ File Size: ${stats.fileSize}`;
       <Card className="bg-primary/5 border-primary/20">
         <CardContent className="p-4">
           <div className="flex items-start space-x-3">
-            <Info className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
+            <Info className="w-5 h-5 text-lettering mt-0.5 flex-shrink-0" />
             <div>
-              <h4 className="font-medium text-primary mb-1">Analysis Information</h4>
-              <div className="space-y-1 text-sm text-primary/80">
+              <h4 className="font-medium text-lettering mb-1">Analysis Information</h4>
+              <div className="space-y-1 text-sm text-muted-foreground">
                 <p>• Reading time is based on 200 words per minute average</p>
                 <p>• Readability uses Flesch Reading Ease and Flesch-Kincaid Grade Level formulas</p>
                 <p>• Keyword density shows the most frequently used words (3+ characters, appearing 2+ times)</p>

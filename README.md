@@ -28,7 +28,7 @@
 - **🎨 Color Picker** - Advanced color picker with palette management
 
 ### 🎯 **User Experience**
-- **🌓 Dark/Light Theme** - Complete theme support with system preference detection
+- **🌑 Dark Theme** - One dark theme shared with [vignaraj.dev](https://vignaraj.dev/)
 - **📱 Responsive Design** - Mobile-first design that works across all devices
 - **⌨️ Keyboard Shortcuts** - Comprehensive keyboard shortcuts for power users
 - **♿ Accessibility** - WCAG compliant with proper focus indicators and screen reader support
@@ -52,7 +52,6 @@
 - **React Hook Form** with **Zod** validation for form handling
 - **TanStack Query** for efficient data fetching and caching
 - **Framer Motion** for smooth animations and transitions
-- **next-themes** for theme management
 - **Lucide React** for consistent iconography
 
 ### **Backend** *(Optional - for full-stack deployment)*
@@ -281,7 +280,7 @@ Contributions are welcome! Here's how to get started:
 
 - [ ] **Additional Tools**: JSON formatter, URL encoder/decoder, Hash generators
 - [ ] **Export Features**: Export results in multiple formats (PDF, CSV)
-- [ ] **Themes**: More color themes and customization options
+- [ ] **Customization**: More layout and workflow options
 - [ ] **PWA Support**: Offline functionality and app-like experience
 - [ ] **API Integration**: Optional cloud sync for user preferences
 - [ ] **Plugins**: Plugin system for custom tools

@@ -5,19 +5,19 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BatchProcessor } from "@/components/ui/batch-processor";
 import { useClipboard } from "@/hooks/use-clipboard";
 import { convertText } from "@/lib/text-utils";
-import { Copy, RotateCcw } from "lucide-react";
+import { Copy, RotateCcw, FlipHorizontal2, Delete, WrapText } from "lucide-react";
 
 const conversions = [
-  { key: 'uppercase', label: 'UPPERCASE', icon: '↑' },
-  { key: 'lowercase', label: 'lowercase', icon: '↓' },
+  { key: 'uppercase', label: 'UPPERCASE', icon: 'AA' },
+  { key: 'lowercase', label: 'lowercase', icon: 'aa' },
   { key: 'title', label: 'Title Case', icon: 'Tt' },
   { key: 'camel', label: 'camelCase', icon: 'cC' },
   { key: 'snake', label: 'snake_case', icon: '_' },
   { key: 'kebab', label: 'kebab-case', icon: '-' },
   { key: 'capitalize', label: 'Capitalize Words', icon: 'Ww' },
-  { key: 'reverse', label: 'Reverse Text', icon: '⟲' },
-  { key: 'remove-spaces', label: 'Remove Spaces', icon: '⌫' },
-  { key: 'remove-lines', label: 'Remove Line Breaks', icon: '⤴' },
+  { key: 'reverse', label: 'Reverse Text', icon: <FlipHorizontal2 className="h-5 w-5" aria-hidden /> },
+  { key: 'remove-spaces', label: 'Remove Spaces', icon: <Delete className="h-5 w-5" aria-hidden /> },
+  { key: 'remove-lines', label: 'Remove Line Breaks', icon: <WrapText className="h-5 w-5" aria-hidden /> },
 ];
 
 export default function TextConverter() {
@@ -29,9 +29,9 @@ export default function TextConverter() {
   };
 
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6">
       {/* Input Section */}
-      <Card className="card-hover bg-card border-border">
+      <Card className="bg-card border-border">
         <CardHeader>
           <CardTitle className="text-foreground">Text Input</CardTitle>
         </CardHeader>
@@ -41,7 +41,7 @@ export default function TextConverter() {
               placeholder="Enter text to convert..."
               value={inputText}
               onChange={(e) => setInputText(e.target.value)}
-              className="min-h-32 input-transition"
+              className="min-h-32"
               data-testid="textarea-input"
             />
             <div className="flex justify-between items-center">
@@ -54,7 +54,7 @@ export default function TextConverter() {
                   variant="outline"
                   onClick={handleClear}
                   data-testid="button-clear"
-                  className="btn-enhanced btn-interactive hover:btn-primary-enhanced hover:force-primary"
+                  className=""
                 >
                   <RotateCcw className="w-4 h-4 mr-2" />
                   Clear
@@ -62,7 +62,7 @@ export default function TextConverter() {
               </div>
             </div>
             {!inputText.trim() && (
-              <div className="text-sm text-destructive">
+              <div className="text-sm text-muted-foreground">
                 Enter text to convert
               </div>
             )}
@@ -78,12 +78,12 @@ export default function TextConverter() {
           return (
             <Card
               key={conversion.key}
-              className="card-hover bg-card border-border animate-fade-in"
+              className="bg-card border-border"
             >
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center space-x-2">
-                    <span className="text-lg font-mono text-primary animate-wiggle">{conversion.icon}</span>
+                    <span className="text-lg font-mono text-lettering">{conversion.icon}</span>
                     <h3 className="font-medium text-foreground">{conversion.label}</h3>
                   </div>
                   <Button
@@ -92,7 +92,7 @@ export default function TextConverter() {
                     onClick={() => copyToClipboard(convertedText, `${conversion.label} copied`)}
                     disabled={!convertedText}
                     data-testid={`button-copy-${conversion.key}`}
-                    className="btn-interactive hover:btn-primary-enhanced hover:force-primary"
+                    className=""
                   >
                     <Copy className="w-4 h-4" />
                   </Button>

@@ -1,69 +1,53 @@
 import { Button } from "@/components/ui/button";
-import { Menu, Sun, Moon } from "lucide-react";
-import { useTheme } from "@/components/theme-provider";
+import { Menu } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Logo } from "@/components/ui/logo";
 
 interface HeaderProps {
-  title: string;
-  description: string;
   onMenuClick?: () => void;
 }
 
 const tools = [
-  { path: "/", icon: null, label: "Text Counter" },
-  { path: "/text-converter", icon: null, label: "Text Converter" },
-  { path: "/base64", icon: null, label: "Base64 Encoder" },
-  { path: "/encryption-explorer", icon: null, label: "Encryption Explorer" },
-  { path: "/password", icon: null, label: "Password Generator" },
-  { path: "/qr-code", icon: null, label: "QR Code Generator" },
-  { path: "/color-picker", icon: null, label: "Color Picker" },
+  { path: "/", label: "Text Counter" },
+  { path: "/text-converter", label: "Text Converter" },
+  { path: "/base64", label: "Base64 Encoder" },
+  { path: "/encryption-explorer", label: "Encryption Explorer" },
+  { path: "/password", label: "Password Generator" },
+  { path: "/qr-code", label: "QR Code Generator" },
+  { path: "/color-picker", label: "Color Picker" },
 ];
 
-export function Header({ title, description, onMenuClick }: HeaderProps) {
-  const { theme, setTheme } = useTheme();
+export function Header({ onMenuClick }: HeaderProps) {
   const [location] = useLocation();
 
-  const toggleTheme = () => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  };
-
   return (
-    <header className="bg-card border-b border-border px-4 sm:px-6 py-3 sm:py-4 theme-transition">
-      <div className="flex items-center justify-between w-full">
-        {/* Left side - Mobile Menu + Brand */}
-        <div className="flex items-center space-x-3">
-          {/* Mobile hamburger menu */}
+    <header className="border-b border-border bg-card px-4 py-3 md:px-6">
+      <div className="flex w-full items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
           <Button
             variant="ghost"
             size="sm"
-            className="lg:hidden btn-transition focus-ring hover:!bg-primary hover:!text-primary-foreground"
+            className="xl:hidden"
             onClick={onMenuClick}
             data-testid="button-mobile-menu"
             aria-label="Open navigation menu"
           >
-            <Menu className="w-5 h-5" />
+            <Menu className="h-5 w-5" />
           </Button>
-          
-          {/* App Brand - Always visible */}
-          <Link href="/" className="flex items-center space-x-2 group">
-            <Logo size={32} className="transition-transform group-hover:scale-105" />
-            <span className="font-bold text-xl text-foreground">ToolMaster</span>
+
+          <Link href="/" className="flex items-center gap-2">
+            <Logo size={32} />
+            <span className="text-xl font-extrabold text-foreground">ToolMaster</span>
           </Link>
         </div>
-        
-        {/* Center - Desktop Navigation */}
-        <nav className="hidden lg:flex items-center space-x-1">
+
+        <nav className="hidden items-center gap-1 xl:flex">
           {tools.map((item) => (
             <Link key={item.path} href={item.path}>
               <Button
                 variant={location === item.path ? "default" : "ghost"}
-                className={`menu-bounce focus-ring ${
-                  location === item.path
-                    ? "btn-primary-enhanced force-primary"
-                    : "hover:btn-primary-enhanced hover:force-primary"
-                }`}
                 size="sm"
+                aria-current={location === item.path ? "page" : undefined}
                 data-testid={`nav-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
               >
                 {item.label}
@@ -71,20 +55,6 @@ export function Header({ title, description, onMenuClick }: HeaderProps) {
             </Link>
           ))}
         </nav>
-        
-        {/* Right side - Theme Toggle */}
-        <div className="flex items-center">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={toggleTheme}
-            data-testid="button-theme-toggle"
-            className="menu-bounce focus-ring hover:btn-primary-enhanced hover:force-primary"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-          >
-            {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </Button>
-        </div>
       </div>
     </header>
   );

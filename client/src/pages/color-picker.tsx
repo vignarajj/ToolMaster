@@ -126,12 +126,12 @@ HSL: ${colorInfo.hsl}`;
   };
 
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6">
       {/* Main Color Picker */}
-      <Card className="card-hover bg-card border-border">
+      <Card className="bg-card border-border">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-foreground">
-            <Palette className="w-5 h-5 text-primary" />
+            <Palette className="w-5 h-5 text-lettering" />
             Color Picker
           </CardTitle>
         </CardHeader>
@@ -144,7 +144,7 @@ HSL: ${colorInfo.hsl}`;
                   type="color"
                   value={selectedColor}
                   onChange={(e) => setSelectedColor(e.target.value)}
-                  className="w-32 h-32 rounded-2xl border-4 border-border cursor-pointer shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl glow-primary"
+                  className="w-32 h-32 rounded-2xl border-4 border-border cursor-pointer shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl"
                   data-testid="input-color-picker"
                 />
                 <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -157,15 +157,15 @@ HSL: ${colorInfo.hsl}`;
 
             <div className="text-center space-y-2">
               <div className="flex items-center justify-center gap-2">
-                <Sparkles className="w-4 h-4 text-primary animate-pulse-enhanced" />
+                <Sparkles className="w-4 h-4 text-lettering" />
                 <h3 className="text-lg font-semibold text-foreground">{colorName}</h3>
-                <Sparkles className="w-4 h-4 text-primary animate-pulse-enhanced" />
+                <Sparkles className="w-4 h-4 text-lettering" />
               </div>
               <Input
                 value={selectedColor}
                 onChange={(e) => setSelectedColor(e.target.value)}
                 placeholder="#000000"
-                className="text-center font-mono input-transition"
+                className="text-center font-mono"
                 data-testid="input-color-hex"
               />
             </div>
@@ -174,7 +174,7 @@ HSL: ${colorInfo.hsl}`;
           {/* Color Information Grid */}
           {colorInfo && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 stagger-children">
-              <Card className="card-hover animate-fade-in">
+              <Card className="">
                 <CardContent className="p-4 text-center">
                   <div className="space-y-2">
                     <h4 className="font-medium text-muted-foreground">HEX</h4>
@@ -183,7 +183,7 @@ HSL: ${colorInfo.hsl}`;
                       variant="outline"
                       size="sm"
                       onClick={() => copyToClipboard(colorInfo.hex, "HEX copied")}
-                      className="w-full btn-interactive hover:btn-primary-enhanced hover:force-primary"
+                      className="w-full"
                       data-testid="button-copy-hex"
                     >
                       <Copy className="w-3 h-3 mr-2" />
@@ -193,7 +193,7 @@ HSL: ${colorInfo.hsl}`;
                 </CardContent>
               </Card>
 
-              <Card className="card-hover animate-fade-in">
+              <Card className="">
                 <CardContent className="p-4 text-center">
                   <div className="space-y-2">
                     <h4 className="font-medium text-muted-foreground">RGB</h4>
@@ -202,7 +202,7 @@ HSL: ${colorInfo.hsl}`;
                       variant="outline"
                       size="sm"
                       onClick={() => copyToClipboard(colorInfo.rgb, "RGB copied")}
-                      className="w-full btn-interactive hover:btn-primary-enhanced hover:force-primary"
+                      className="w-full"
                       data-testid="button-copy-rgb"
                     >
                       <Copy className="w-3 h-3 mr-2" />
@@ -212,7 +212,7 @@ HSL: ${colorInfo.hsl}`;
                 </CardContent>
               </Card>
 
-              <Card className="card-hover animate-fade-in">
+              <Card className="">
                 <CardContent className="p-4 text-center">
                   <div className="space-y-2">
                     <h4 className="font-medium text-muted-foreground">HSL</h4>
@@ -221,7 +221,7 @@ HSL: ${colorInfo.hsl}`;
                       variant="outline"
                       size="sm"
                       onClick={() => copyToClipboard(colorInfo.hsl, "HSL copied")}
-                      className="w-full btn-interactive hover:btn-primary-enhanced hover:force-primary"
+                      className="w-full"
                       data-testid="button-copy-hsl"
                     >
                       <Copy className="w-3 h-3 mr-2" />
@@ -237,7 +237,7 @@ HSL: ${colorInfo.hsl}`;
           <div className="flex justify-center">
             <Button
               onClick={copyAllFormats}
-              className="btn-primary-enhanced force-primary btn-interactive glow-primary"
+              className=""
               data-testid="button-copy-all-formats"
             >
               <Copy className="w-4 h-4 mr-2" />
@@ -248,13 +248,13 @@ HSL: ${colorInfo.hsl}`;
       </Card>
 
       {/* Color Information Panel */}
-      <Card className="bg-primary/5 border-primary/20 slide-in-left">
+      <Card className="bg-primary/5 border-primary/20">
         <CardContent className="p-4">
           <div className="flex items-start space-x-3">
-            <Palette className="w-5 h-5 text-primary mt-0.5 flex-shrink-0 animate-float" />
+            <Palette className="w-5 h-5 text-lettering mt-0.5 flex-shrink-0" />
             <div>
-              <h4 className="font-medium text-primary mb-1">Color Information</h4>
-              <div className="space-y-1 text-sm text-primary/80">
+              <h4 className="font-medium text-lettering mb-1">Color Information</h4>
+              <div className="space-y-1 text-sm text-muted-foreground">
                 <p>• Color names are automatically generated based on hue, saturation, and lightness</p>
                 <p>• All color formats (HEX, RGB, HSL) are available for easy copying</p>
                 <p>• Click the color wheel to pick any color you need</p>

@@ -163,19 +163,17 @@ Total Items: ${items.length}`;
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Button
-          variant="outline"
           size="sm"
-          className="btn-primary-enhanced force-primary menu-bounce border-primary"
           data-testid={`button-batch-${mode}`}
         >
           <Layers className="w-4 h-4 mr-2" />
           Batch {modeTitle}
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-card border-border fade-in">
-        <DialogHeader className="fade-in">
+      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-card border-border">
+        <DialogHeader className="">
           <DialogTitle className="flex items-center gap-2 text-foreground">
-            <Layers className="w-5 h-5 text-primary" />
+            <Layers className="w-5 h-5 text-lettering" />
             Batch {modeTitle}
           </DialogTitle>
         </DialogHeader>
@@ -196,8 +194,8 @@ Total Items: ${items.length}`;
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="input" className="space-y-4 fade-in">
-            <Card className="card-hover bg-card border-border">
+          <TabsContent value="input" className="space-y-4">
+            <Card className="bg-card border-border">
               <CardHeader>
                 <CardTitle className="text-base text-foreground">Add Texts to Process</CardTitle>
               </CardHeader>
@@ -331,7 +329,7 @@ Total Items: ${items.length}`;
                         onClick={processBatch}
                         disabled={processing || items.length === 0}
                         data-testid="button-start-processing"
-                        className="btn-primary-enhanced force-primary menu-bounce"
+                        className=""
                       >
                         <Play className="w-4 h-4 mr-2" />
                         {processing ? 'Processing...' : 'Start Processing'}
@@ -371,16 +369,16 @@ Total Items: ${items.length}`;
                 </AlertDescription>
               </Alert>
             ) : (
-              <div className="space-y-4 fade-in">
-              <Card className="card-hover bg-card border-border">
+              <div className="space-y-4">
+              <Card className="bg-card border-border">
                 <CardHeader className="flex flex-row items-center justify-between">
                   <CardTitle className="text-base text-foreground">Results Summary</CardTitle>
                   <div className="flex gap-2">
-                    <Button variant="outline" size="sm" onClick={copySummary} className="menu-bounce hover:btn-primary-enhanced hover:force-primary">
+                    <Button variant="outline" size="sm" onClick={copySummary} className="">
                       <Copy className="w-4 h-4 mr-2" />
                       Copy Summary
                     </Button>
-                    <Button variant="outline" size="sm" onClick={exportResults} className="menu-bounce hover:btn-primary-enhanced hover:force-primary">
+                    <Button variant="outline" size="sm" onClick={exportResults} className="">
                       <Download className="w-4 h-4 mr-2" />
                       Export
                     </Button>
@@ -389,15 +387,15 @@ Total Items: ${items.length}`;
                   <CardContent>
                     <div className="grid grid-cols-3 gap-4 text-center">
                       <div>
-                        <p className="text-2xl font-bold text-primary">{processedCount}</p>
+                        <p className="text-2xl font-bold text-lettering">{processedCount}</p>
                         <p className="text-xs text-muted-foreground">Processed</p>
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-primary">{items.length}</p>
+                        <p className="text-2xl font-bold text-lettering">{items.length}</p>
                         <p className="text-xs text-muted-foreground">Total Items</p>
                       </div>
                       <div>
-                        <p className="text-2xl font-bold text-primary">
+                        <p className="text-2xl font-bold text-lettering">
                           {items.length > 0 ? ((processedCount / items.length) * 100).toFixed(0) : 0}%
                         </p>
                         <p className="text-xs text-muted-foreground">Success Rate</p>
