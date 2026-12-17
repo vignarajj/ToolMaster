@@ -82,7 +82,7 @@ export default function PasswordGenerator() {
         <Card>
           <CardContent className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold">Generated Password</h3>
+              <h3 className="text-2xl font-extrabold leading-tight tracking-tight">Generated Password</h3>
               <div className="flex gap-2">
                 <Button
                   variant="outline"
@@ -213,23 +213,23 @@ export default function PasswordGenerator() {
           <CardContent className="space-y-4">
             <div className="space-y-3 text-sm">
               <div className="flex items-start space-x-2">
-                <div className="w-2 h-2 bg-primary rounded-full mt-1.5"></div>
+                <div className="w-2 h-2 bg-primary mt-1.5"></div>
                 <span>Use at least 12 characters for better security</span>
               </div>
               <div className="flex items-start space-x-2">
-                <div className="w-2 h-2 bg-primary rounded-full mt-1.5"></div>
+                <div className="w-2 h-2 bg-primary mt-1.5"></div>
                 <span>Include a mix of character types</span>
               </div>
               <div className="flex items-start space-x-2">
-                <div className="w-2 h-2 bg-primary rounded-full mt-1.5"></div>
+                <div className="w-2 h-2 bg-primary mt-1.5"></div>
                 <span>Use unique passwords for each account</span>
               </div>
               <div className="flex items-start space-x-2">
-                <div className="w-2 h-2 bg-primary rounded-full mt-1.5"></div>
+                <div className="w-2 h-2 bg-primary mt-1.5"></div>
                 <span>Consider using a password manager</span>
               </div>
               <div className="flex items-start space-x-2">
-                <div className="w-2 h-2 bg-primary rounded-full mt-1.5"></div>
+                <div className="w-2 h-2 bg-primary mt-1.5"></div>
                 <span>Enable two-factor authentication when possible</span>
               </div>
             </div>

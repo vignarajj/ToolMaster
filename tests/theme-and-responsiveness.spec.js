@@ -4,94 +4,22 @@ test.describe('Theme and Responsiveness Tests', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to the app
     await page.goto('http://localhost:5173/');
-    // Wait for the app to load - check for theme toggle button or app name
-    await Promise.race([
-      page.waitForSelector('[data-testid="button-theme-toggle"]', { timeout: 10000 }),
-      page.waitForSelector('h1', { timeout: 10000 }),
-      page.waitForSelector('.w-8.h-8.bg-primary', { timeout: 10000 })
-    ]);
+    // Wait for the app to load
+    await page.waitForSelector('h1', { timeout: 10000 });
   });
 
-  test.describe('Dark Theme Functionality', () => {
-    test('should apply light theme by default', async ({ page }) => {
-      // Check if light theme is applied by verifying HTML class
-      const htmlElement = await page.locator('html');
-      await expect(htmlElement).toHaveClass(/light/);
-      
-      // Verify theme is working by checking if ToolMaster brand is visible in header
-      const brand = await page.locator('header span:has-text("ToolMaster")');
-      await expect(brand).toBeVisible();
-      
-      // Check if header navigation is visible (on desktop)
-      const headerNav = await page.locator('header nav');
-      const headerExists = await headerNav.count() > 0;
-      expect(headerExists).toBe(true);
+  test.describe('Dark only theme', () => {
+    test('should always render dark, with no theme toggle', async ({ page }) => {
+      await expect(page.locator('html')).toHaveClass(/dark/);
+      await expect(page.locator('[data-testid="button-theme-toggle"]')).toHaveCount(0);
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(10, 10, 10)');
     });
 
-    test('should toggle theme correctly', async ({ page }) => {
-      // Get initial theme state
-      const htmlElement = await page.locator('html');
-      
-      // Find and click the theme toggle button (there are two - one for desktop, one for mobile)
-      const themeToggleButtons = await page.locator('[data-testid="button-theme-toggle"]').all();
-      let themeButton = null;
-      
-      for (const button of themeToggleButtons) {
-        const isVisible = await button.isVisible();
-        if (isVisible) {
-          themeButton = button;
-          break;
-        }
-      }
-      
-      expect(themeButton).not.toBeNull();
-      
-      // Click theme toggle button (should go from light to dark)
-      await themeButton.click();
-      
-      // Check if theme changed from light to dark
-      await expect(htmlElement).toHaveClass(/dark/);
-      
-      // Click theme toggle again
-      await themeButton.click();
-      
-      // Should be back to light
-      await expect(htmlElement).toHaveClass(/light/);
-    });
-
-    test('should maintain primary color (HSL format) in both themes', async ({ page }) => {
-      // Check primary color usage
-      const primaryColor = await page.evaluate(() => {
-        const root = document.documentElement;
-        const computedStyle = window.getComputedStyle(root);
-        return computedStyle.getPropertyValue('--primary');
-      });
-      expect(primaryColor.trim()).toBe('23 95% 42%'); // HSL format
-      
-      // Check if primary color is applied to visible buttons
-      const buttons = await page.locator('button').all();
-      let foundPrimaryButton = false;
-      
-      for (const button of buttons) {
-        const isVisible = await button.isVisible();
-        if (isVisible) {
-          const buttonBgColor = await button.evaluate((el) => {
-            return window.getComputedStyle(el).backgroundColor;
-          });
-          if (buttonBgColor === 'rgb(212, 82, 2)') { // #d45202 in rgb
-            foundPrimaryButton = true;
-            break;
-          }
-        }
-      }
-      
-      // If no button with primary color found, check CSS custom property
-      if (!foundPrimaryButton) {
-        const primaryColorComputed = await page.evaluate(() => {
-          return window.getComputedStyle(document.documentElement).getPropertyValue('--primary');
-        });
-        expect(primaryColorComputed.trim()).toBe('23 95% 42%');
-      }
+    test('should ignore a light preference saved by an earlier version', async ({ page }) => {
+      await page.evaluate(() => localStorage.setItem('toolmaster-ui-theme', 'light'));
+      await page.reload();
+      await expect(page.locator('html')).toHaveClass(/dark/);
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(10, 10, 10)');
     });
   });
 
@@ -272,152 +200,28 @@ test.describe('Theme and Responsiveness Tests', () => {
     });
   });
 
-  test.describe('Theme Persistence Tests', () => {
-    test('should remember theme preference across page reloads', async ({ page }) => {
-      // Find and click the theme toggle button
-      const themeToggleButtons = await page.locator('[data-testid="button-theme-toggle"]').all();
-      let themeButton = null;
-      
-      for (const button of themeToggleButtons) {
-        const isVisible = await button.isVisible();
-        if (isVisible) {
-          themeButton = button;
-          break;
-        }
-      }
-      
-      expect(themeButton).not.toBeNull();
-      
-      // Change theme to dark (starts as light)
-      await themeButton.click();
-      await expect(page.locator('html')).toHaveClass(/dark/);
-      
-      // Reload page
-      await page.reload();
-      await Promise.race([
-        page.waitForSelector('[data-testid="button-theme-toggle"]', { timeout: 10000 }),
-        page.waitForSelector('header span:has-text("ToolMaster")', { timeout: 10000 })
-      ]);
-      
-      // Check if theme preference persisted (should still be dark)
-      await expect(page.locator('html')).toHaveClass(/dark/);
-    });
-  });
-
   test.describe('Accessibility Tests', () => {
-    test('should have proper color contrast in dark theme', async ({ page }) => {
-      // First switch to dark theme (starts as light by default)
-      const themeToggleButtons = await page.locator('[data-testid="button-theme-toggle"]').all();
-      let themeButton = null;
-      
-      for (const button of themeToggleButtons) {
-        const isVisible = await button.isVisible();
-        if (isVisible) {
-          themeButton = button;
-          break;
-        }
-      }
-      
-      expect(themeButton).not.toBeNull();
-      await themeButton.click();
-      
-      // This is a basic check - in real scenarios, you'd use axe-core or similar tools
-      const htmlElement = await page.locator('html');
-      await expect(htmlElement).toHaveClass(/dark/);
-      
-      // Check if text is visible (basic contrast check)
-      const brandText = await page.locator('header span:has-text("ToolMaster")').first();
-      const textColor = await brandText.evaluate((el) => {
-        return window.getComputedStyle(el).color;
+    test('should show a focus ring for keyboard users', async ({ page }) => {
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Tab');
+      // Links use the browser outline; buttons and fields draw a ring.
+      const visible = await page.locator(':focus').evaluate((el) => {
+        const style = window.getComputedStyle(el);
+        return style.outlineStyle !== 'none' || style.boxShadow !== 'none';
       });
-      // In dark theme, text should be a valid RGB color
-      expect(textColor).toMatch(/rgb\(\d{1,3}, \d{1,3}, \d{1,3}\)/); // Should be a valid RGB color
-    });
-
-    test('should have proper focus indicators', async ({ page }) => {
-      // Find a focusable element
-      const mobileMenuButton = await page.locator('[data-testid="button-mobile-menu"]');
-      const isMobileMenuVisible = await mobileMenuButton.isVisible();
-      
-      let focusableElement;
-      if (isMobileMenuVisible) {
-        focusableElement = mobileMenuButton;
-      } else {
-        // Look for theme toggle button in desktop nav
-        const themeToggleButtons = await page.locator('[data-testid="button-theme-toggle"]').all();
-        for (const button of themeToggleButtons) {
-          const isVisible = await button.isVisible();
-          if (isVisible) {
-            focusableElement = button;
-            break;
-          }
-        }
-      }
-      
-      expect(focusableElement).not.toBeNull();
-      
-      // Focus the element
-      await focusableElement.focus();
-      
-      // Check if focused element has focus ring
-      const focusedElement = await page.locator(':focus');
-      const focusOutline = await focusedElement.evaluate((el) => {
-        return window.getComputedStyle(el).outline;
-      });
-      expect(focusOutline).not.toBe('none');
+      expect(visible).toBe(true);
     });
   });
 
   test.describe('Primary Color Usage Tests', () => {
-    test('should use primary color for active navigation items', async ({ page }) => {
-      // Set desktop viewport to see desktop navigation
+    test('should mark the active navigation item with the sign colour', async ({ page }) => {
       await page.setViewportSize({ width: 1920, height: 1080 });
-      await page.waitForTimeout(500);
-      
-      // Get the current active navigation item from header (first one should be active)
-      const headerNavButtons = await page.locator('header nav button').all();
-      let activeNavButton = null;
-      
-      for (const button of headerNavButtons) {
-        const isVisible = await button.isVisible();
-        if (isVisible) {
-          const buttonBgColor = await button.evaluate((el) => {
-            return window.getComputedStyle(el).backgroundColor;
-          });
-          if (buttonBgColor === 'rgb(212, 82, 2)') { // #d45202 in rgb
-            activeNavButton = button;
-            break;
-          }
-        }
-      }
-      
-      // If we found an active button, great. If not, check if any button has primary class
-      if (!activeNavButton) {
-        for (const button of headerNavButtons) {
-          const isVisible = await button.isVisible();
-          if (isVisible) {
-            const hasPrimaryClass = await button.evaluate((el) => {
-              return el.classList.contains('bg-primary');
-            });
-            if (hasPrimaryClass) {
-              activeNavButton = button;
-              break;
-            }
-          }
-        }
-      }
-      
-      // We should have at least one button with primary color or class
-      expect(activeNavButton).not.toBeNull();
+      const active = page.locator('header nav [aria-current="page"]');
+      await expect(active).toHaveCSS('background-color', 'rgb(0, 118, 122)');
     });
 
-    test('should use primary color for logo background', async ({ page }) => {
-      // Check logo background color
-      const logo = await page.locator('.w-8.h-8.bg-primary').first();
-      const hasPrimaryClass = await logo.evaluate((el) => {
-        return el.classList.contains('bg-primary');
-      });
-      expect(hasPrimaryClass).toBe(true);
+    test('should show the logo in the header', async ({ page }) => {
+      await expect(page.locator('header img')).toBeVisible();
     });
   });
 });

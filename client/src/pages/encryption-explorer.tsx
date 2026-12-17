@@ -231,14 +231,6 @@ export default function EncryptionExplorer() {
 
   return (
     <div className="space-y-6 max-w-4xl mx-auto">
-      {/* Header */}
-      <div className="text-center">
-        <h1 className="text-3xl font-bold mb-2">Encryption Explorer</h1>
-        <p className="text-muted-foreground">
-          Interactive platform for experimenting with encryption methods
-        </p>
-      </div>
-
       {/* Method Tabs */}
       <Card>
         <CardContent className="p-6">
@@ -291,7 +283,7 @@ export default function EncryptionExplorer() {
               </SelectContent>
             </Select>
             {activeMethod === "sha256" && action === "decrypt" && (
-              <p className="text-sm text-red-600 mt-2">
+              <p className="text-sm text-destructive mt-2">
                 SHA-256 cannot be decrypted
               </p>
             )}
@@ -478,7 +470,7 @@ export default function EncryptionExplorer() {
               </div>
             )}
             {error && (
-              <div className="mt-2 text-sm text-red-600">
+              <div className="mt-2 text-sm text-destructive">
                 {error}
               </div>
             )}
